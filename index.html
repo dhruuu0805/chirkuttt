@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+  font-family: 'Comic Sans MS', 'Poppins', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.section {
+  display: none;
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  max-width: 90%;
+}
+
+.section.active {
+  display: block;
+}
+
+button {
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.yes {
+  background: #ff4d88;
+  color: white;
+}
+
+.no {
+  background: #ddd;
+}
+
+/* 🐼 PANDA */
+.panda-wrapper {
+  position: relative;
+  height: 180px;
+  margin: 25px 0;
+}
+
+.panda {
+  font-size: 6rem;
+  position: relative;
+  z-index: 2;
+}
+
+.heart-reveal {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  font-size: 1.8rem;
+  color: #ff4d88;
+  opacity: 0;
+  animation: heartUp 1s ease forwards;
+  animation-delay: 1.2s;
+  z-index: 1;
+}
+
+@keyframes heartUp {
+  from {
+    transform: translate(-50%, 20px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -40px);
+    opacity: 1;
+  }
+}
+
+/* 🚐 BUS */
+.delivery-text {
+  position: absolute;
+  right: 30px;
+  top: 40%;
+  font-size: 1.5rem;
+  color: #ff4d88;
+  font-weight: bold;
+  text-align: right;
+}
+
+.bus-wrapper {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  margin-top: 80px;
+}
+
+.bus {
+  font-size: 5rem;
+  position: absolute;
+  left: -140px;
+  bottom: 0;
+  animation: busDrive 3s ease forwards;
+}
+
+@keyframes busDrive {
+  to { left: 35%; }
+}
+
+.bus-heart {
+  position: absolute;
+  left: -100px;
+  bottom: 75px;
+  font-size: 3rem;
+  animation: heartRide 3s ease forwards;
+}
+
+@keyframes heartRide {
+  to { left: 38%; }
+}
+
+.jump {
+  animation: heartJump 0.9s ease forwards;
+}
+
+@keyframes heartJump {
+  to { transform: translateY(80px); }
+}
+
+/* 🎁 GIFTS */
+.gifts {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.hidden {
+  display: none;
+}
+
+.gift {
+  font-size: 3rem;
+  cursor: pointer;
+  animation: giftPop 0.6s ease forwards;
+}
+
+@keyframes giftPop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* 🎁 MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  max-width: 90%;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+/* 🌸 FLOWERS */
+.flower-bundle {
+  font-size: 3.5rem;
+  animation: bloom 1s ease forwards;
+}
+
+@keyframes bloom {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* 💌 LETTER */
+.letter {
+  width: 260px;
+  background: #fffaf0;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: openLetter 1s ease forwards;
+}
+
+@keyframes openLetter {
+  from { transform: rotateX(90deg); opacity: 0; }
+  to { transform: rotateX(0); opacity: 1; }
+}
+
+/* ❤️ BIG LOVE */
+.big-love {
+  font-size: 3.5rem;
+  color: #ff4d88;
+  font-weight: bold;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.08); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 -->
+<div class="section active" id="scene1">
+  <h1>Will you be my Valentine,<br>my cuteee chirkut? 💕</h1>
+  <button class="yes" onclick="nextScene('scene1','scene2')">YES 💖</button>
+  <button class="no">NO 😒</button>
+</div>
+
+<!-- SCENE 2 : PANDA -->
+<div class="section" id="scene2">
+  <h2>Will you be my Valentine,<br>chirkut? 💕</h2>
+  <div class="panda-wrapper">
+    <div class="heart-reveal">❤️ I LOVE YOU</div>
+    <div class="panda">🐼</div>
+  </div>
+  <button class="yes" onclick="nextScene('scene2','scene3')">YES 💕</button>
+  <button class="no">NO 😝</button>
+</div>
+
+<!-- SCENE 3 : BUS -->
+<div class="section" id="scene3">
+  <div class="delivery-text">
+    A special delivery<br>is coming for you 💌
+  </div>
+
+  <div class="bus-wrapper">
+    <div class="bus-heart" id="busHeart">❤️</div>
+    <div class="bus">🚌</div>
+  </div>
+
+  <div class="gifts hidden" id="giftRow">
+    <div class="gift" onclick="openGift(1)">🎁</div>
+    <div class="gift" onclick="openGift(2)">🎁</div>
+    <div class="gift" onclick="openGift(3)">🎁</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="giftModal">
+  <div class="modal-content" id="giftContent"></div>
+</div>
+
+<script>
+function nextScene(current, next) {
+  document.getElementById(current).classList.remove("active");
+  document.getElementById(next).classList.add("active");
+}
+
+/* Bus timing */
+setTimeout(() => {
+  document.getElementById("busHeart").classList.add("jump");
+}, 3200);
+
+setTimeout(() => {
+  document.getElementById("giftRow").classList.remove("hidden");
+}, 4200);
+
+/* Gifts */
+function openGift(num) {
+  const modal = document.getElementById("giftModal");
+  const content = document.getElementById("giftContent");
+
+  if (num === 1) {
+    content.innerHTML = `
+      <div class="flower-bundle">💐🌸🌷🌹</div>
+      <h2>For You 💕</h2>
+      <p>You deserve all the flowers in the world 🌸</p>
+      <button onclick="closeGift()">Close</button>
+    `;
+  }
+
+  if (num === 2) {
+    content.innerHTML = `
+      <div class="letter">
+        <p><strong>My Love 💖</strong></p>
+        <p>
+          Every moment with you feels special.  
+          Your smile, your laugh, your presence —
+          everything about you makes my world brighter.
+        </p>
+        <p>Forever yours 🫶</p>
+      </div>
+      <br>
+      <button onclick="closeGift()">Close</button>
+    `;
+  }
+
+  if (num === 3) {
+    content.innerHTML = `
+      <div class="big-love">I LOVE YOU ❤️</div>
+      <p>More than words can ever explain.</p>
+      <button onclick="closeGift()">Close</button>
+    `;
+  }
+
+  modal.style.display = "flex";
+}
+
+function closeGift() {
+  document.getElementById("giftModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
